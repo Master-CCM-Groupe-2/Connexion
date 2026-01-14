@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after {
+    @apply box-border m-0 p-0 select-none; /* select-none = user-select: none */
+}
+
+body {
+    @apply bg-neu-base font-montserrat text-txt-sec text-xs flex justify-center items-center h-screen w-full;
+}

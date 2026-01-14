@@ -1,0 +1,14 @@
+# Build output
+target/
+
+# IDE files
+*.iml
+.idea
+.vscode
+
+# Git
+.git
+.gitignore
+
+# Dockerfile (optionnel, si inclus dans build context)
+Dockerfile
