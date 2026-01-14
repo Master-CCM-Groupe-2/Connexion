@@ -1,0 +1,11 @@
+faire correspondre les modèles aux bases de données
+
+faire le worklow pour ci/cd 
+
+rendre fonctionnel la connexion google
+
+mettre les secrets dans github
+
+mettre le dockerfile pour backend
+
+mettre les bons liens vers la base de données google cloud
