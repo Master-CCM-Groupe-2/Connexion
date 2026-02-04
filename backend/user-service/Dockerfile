@@ -12,7 +12,7 @@ WORKDIR /app
 COPY --from=builder /app/target/user-service-1.0.0.jar app.jar
 
 # Variables d'environnement pour la base de données
-ENV SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/peaktrack
+ENV SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/auth
 ENV SPRING_DATASOURCE_USERNAME=postgres
 ENV SPRING_DATASOURCE_PASSWORD=root
 ENV SERVER_PORT=8081

@@ -9,3 +9,5 @@ mettre les secrets dans github
 mettre le dockerfile pour backend
 
 mettre les bons liens vers la base de données google cloud
+
+Je suis en train de faire un projet avec un front en vue.js, le back en java (c'est mon microservice), et je dois rendre ça sur google cloud gcp. C'est un projet de groupe, chaque personne du groupe a un microservice, moi c'est celui de la connexion/inscription avec l'authentification utilisateur. La base de données doit donc être stockée sur google cloud, j'ai déjà fait pas mal de choses, mais ce n'est pas fonctionnel, j'aimerai que tu rendes ça fonctionnel et que tu me dises quoi faire sur gcp. Je m'étais noté ceci dans ma todo liste (d'ailleurs, il faudra aussi gérer des secret sur gcp non ? avec le secret manager ?)  : faire correspondre les modèles aux bases de données  faire le worklow pour ci/cd   rendre fonctionnel la connexion google  mettre les secrets dans github  mettre le dockerfile pour backend  mettre les bons liens vers la base de données google cloud
