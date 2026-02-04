@@ -1,0 +1,15 @@
+com\devinette\userservice\response\LoginResponse.class
+com\devinette\userservice\repository\PasswordResetTokenRepository.class
+com\devinette\userservice\service\PasswordResetService.class
+com\devinette\userservice\config\SecurityConfig.class
+com\devinette\userservice\UserServiceApplication.class
+com\devinette\userservice\controller\PasswordResetController.class
+com\devinette\userservice\controller\UserController.class
+com\devinette\userservice\model\PasswordResetToken.class
+com\devinette\userservice\model\User.class
+com\devinette\userservice\request\LoginRequest.class
+com\devinette\userservice\util\JwtUtil.class
+com\devinette\userservice\service\GoogleAuthService.class
+com\devinette\userservice\service\UserService.class
+com\devinette\userservice\controller\GoogleAuthController.class
+com\devinette\userservice\repository\UserRepository.class

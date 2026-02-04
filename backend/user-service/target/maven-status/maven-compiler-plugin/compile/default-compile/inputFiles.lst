@@ -1,0 +1,15 @@
+D:\projet_groupe_ccm1\backend\user-service\src\main\java\com\devinette\userservice\config\SecurityConfig.java
+D:\projet_groupe_ccm1\backend\user-service\src\main\java\com\devinette\userservice\controller\GoogleAuthController.java
+D:\projet_groupe_ccm1\backend\user-service\src\main\java\com\devinette\userservice\controller\PasswordResetController.java
+D:\projet_groupe_ccm1\backend\user-service\src\main\java\com\devinette\userservice\controller\UserController.java
+D:\projet_groupe_ccm1\backend\user-service\src\main\java\com\devinette\userservice\model\PasswordResetToken.java
+D:\projet_groupe_ccm1\backend\user-service\src\main\java\com\devinette\userservice\model\User.java
+D:\projet_groupe_ccm1\backend\user-service\src\main\java\com\devinette\userservice\repository\PasswordResetTokenRepository.java
+D:\projet_groupe_ccm1\backend\user-service\src\main\java\com\devinette\userservice\repository\UserRepository.java
+D:\projet_groupe_ccm1\backend\user-service\src\main\java\com\devinette\userservice\request\LoginRequest.java
+D:\projet_groupe_ccm1\backend\user-service\src\main\java\com\devinette\userservice\response\LoginResponse.java
+D:\projet_groupe_ccm1\backend\user-service\src\main\java\com\devinette\userservice\service\GoogleAuthService.java
+D:\projet_groupe_ccm1\backend\user-service\src\main\java\com\devinette\userservice\service\PasswordResetService.java
+D:\projet_groupe_ccm1\backend\user-service\src\main\java\com\devinette\userservice\service\UserService.java
+D:\projet_groupe_ccm1\backend\user-service\src\main\java\com\devinette\userservice\UserServiceApplication.java
+D:\projet_groupe_ccm1\backend\user-service\src\main\java\com\devinette\userservice\util\JwtUtil.java
