@@ -103,7 +103,7 @@ onMounted(() => {
 
         <div class="flex justify-center items-center">
           <div id="g_id_onload"
-              data-client_id="TON_CLIENT_ID"
+              data-client_id="1058049854172-c3lb2pvvp3ltop081r6tt73s2edguk8i.apps.googleusercontent.com"
               data-callback="handleGoogleLogin"
               data-auto_prompt="false">
           </div>
