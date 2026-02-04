@@ -11,5 +11,6 @@ com\devinette\userservice\request\LoginRequest.class
 com\devinette\userservice\util\JwtUtil.class
 com\devinette\userservice\service\GoogleAuthService.class
 com\devinette\userservice\service\UserService.class
+com\devinette\userservice\config\CorsConfig.class
 com\devinette\userservice\controller\GoogleAuthController.class
 com\devinette\userservice\repository\UserRepository.class
