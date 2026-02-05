@@ -9,7 +9,9 @@ RUN mvn clean package -DskipTests
 # Étape 2 : exécution du JAR
 FROM eclipse-temurin:17-jdk
 WORKDIR /app
-COPY --from=builder /app/target/user-service-1.0.0.jar app.jar
+
+# Copier le JAR (utilise un wildcard pour être flexible)
+COPY --from=builder /app/target/*.jar app.jar
 
 # Variables d'environnement pour la base de données
 ENV SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/auth
