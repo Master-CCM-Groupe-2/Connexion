@@ -49,6 +49,12 @@
       <scope>test</scope>
     </dependency>
 
+    <dependency>
+      <groupId>com.google.cloud.sql</groupId>
+      <artifactId>postgres-socket-factory</artifactId>
+      <version>1.19.1</version>
+    </dependency>
+
     <!-- LOMBOK (simplifie le code des entités avec @Getter/@Setter) -->
     <dependency>
       <groupId>org.projectlombok</groupId>

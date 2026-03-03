@@ -84,6 +84,9 @@ dist/
 dist-ssr/
 coverage/
 .vite/
+.terraform/
+*.tfstate
+*.tfstate.backup
 
 # ===========================================
 # DOCKER
@@ -97,3 +100,4 @@ docker-compose.override.yml
 *.temp
 *.bak
 *.backup
+*.tfvars
