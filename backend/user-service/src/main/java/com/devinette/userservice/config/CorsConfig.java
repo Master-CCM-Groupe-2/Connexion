@@ -1,5 +1,6 @@
 package com.devinette.userservice.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.cors.CorsConfiguration;
@@ -12,25 +13,27 @@ import java.util.List;
 @Configuration
 public class CorsConfig {
 
+    // Injecter l'URL du frontend depuis les variables d'environnement
+    // Valeur par défaut : localhost pour le dev local
+    @Value("${frontend.url:http://localhost:5173}")
+    private String frontendUrl;
+
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        
-        // Origines autorisées (localhost pour dev + ton domaine pour prod)
+
+        // Origines autorisées — localhost dev + URL Cloud Run injectée en prod
         configuration.setAllowedOrigins(Arrays.asList(
             "http://localhost:5173",
             "http://localhost:3000",
             "http://localhost:8080",
-            "https://*.web.app",
-            "https://*.firebaseapp.com"
+            frontendUrl
         ));
-        
-        // Méthodes HTTP autorisées
+
         configuration.setAllowedMethods(Arrays.asList(
             "GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"
         ));
-        
-        // Headers autorisés
+
         configuration.setAllowedHeaders(Arrays.asList(
             "Authorization",
             "Content-Type",
@@ -38,21 +41,16 @@ public class CorsConfig {
             "Origin",
             "X-Requested-With"
         ));
-        
-        // Headers exposés au client
-        configuration.setExposedHeaders(Arrays.asList(
-            "Authorization"
-        ));
-        
-        // Permettre les credentials (cookies, authorization headers)
+
+        configuration.setExposedHeaders(List.of("Authorization"));
+
+        // true seulement si tu utilises des cookies — avec JWT en header, false suffit
         configuration.setAllowCredentials(true);
-        
-        // Durée de cache de la config CORS (en secondes)
+
         configuration.setMaxAge(3600L);
-        
+
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
-        
         return source;
     }
 }
