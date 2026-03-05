@@ -14,6 +14,9 @@ const loginError = ref('')
 const registerError = ref('')
 const loading = ref(false)
 
+// Client ID lu depuis la variable d'environnement Vite
+const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
+
 const toggleMode = () => {
   isMoving.value = true
   loginError.value = ''
@@ -83,18 +86,20 @@ onMounted(() => {
       <form class="flex flex-col justify-center items-center w-full h-full" @submit.prevent="handleRegister">
         <h2 class="text-[34px] font-bold leading-[3] text-txt-main">Créer un compte</h2>
 
-        <!-- Google -->
-        <div id="g_id_onload"
-          data-client_id="124099044979-bre5c1uqev8q9cipnmp8vh5dnjthnafk.apps.googleusercontent.com"
+        <!-- Google Sign-In button — rendu par le SDK Google -->
+        <div
+          :data-client_id="googleClientId"
           data-callback="handleGoogleLogin"
-          data-auto_prompt="false">
-        </div>
-        <div class="g_id_signin"
+          data-auto_prompt="false"
+          id="g_id_onload_register"
+        ></div>
+        <div
+          class="g_id_signin"
           data-type="icon"
           data-shape="circle"
           data-theme="outline"
-          data-size="large">
-        </div>
+          data-size="large"
+        ></div>
 
         <span class="mt-[20px] mb-[12px] text-[13px]">ou utilise ton email</span>
 
@@ -137,12 +142,13 @@ onMounted(() => {
       <form class="flex flex-col justify-center items-center w-full h-full" @submit.prevent="handleLogin">
         <h2 class="text-[34px] font-bold leading-[3] text-txt-main">Se connecter</h2>
 
-        <div class="g_id_signin"
+        <div
+          class="g_id_signin"
           data-type="icon"
           data-shape="circle"
           data-theme="outline"
-          data-size="large">
-        </div>
+          data-size="large"
+        ></div>
 
         <span class="mt-[20px] mb-[12px] text-[13px]">ou utilise ton email</span>
 
@@ -197,7 +203,6 @@ onMounted(() => {
         :class="isSignUpMode ? 'left-[-60%] bottom-[-60%] w-[500px] h-[500px] top-auto' : ''"
       ></div>
 
-      <!-- Côté Bienvenue -->
       <div
         class="absolute left-0 top-0 h-full w-[400px] p-[50px] flex flex-col justify-center items-center transition-all duration-[1250ms]"
         :class="isSignUpMode ? 'invisible opacity-0' : 'visible opacity-100'"
@@ -216,7 +221,6 @@ onMounted(() => {
         </button>
       </div>
 
-      <!-- Côté Hello -->
       <div
         class="absolute left-0 top-0 h-full w-[400px] p-[50px] flex flex-col justify-center items-center transition-all duration-[1250ms]"
         :class="!isSignUpMode ? 'invisible opacity-0' : 'visible opacity-100'"
