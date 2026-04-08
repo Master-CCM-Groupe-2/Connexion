@@ -2,6 +2,7 @@ package com.devinette.userservice.controller;
 
 import com.devinette.userservice.model.User;
 import com.devinette.userservice.request.LoginRequest;
+import com.devinette.userservice.request.RegisterRequest;
 import com.devinette.userservice.response.LoginResponse;
 import com.devinette.userservice.util.JwtUtil;
 import com.devinette.userservice.service.UserService;
@@ -26,56 +27,65 @@ public class UserController {
     private JwtUtil jwtUtil;
 
     @PostMapping("/register")
-    public ResponseEntity<?> registerUser(@RequestBody User user) {
-        if (userService.emailExists(user.getEmail())) {
-            Map<String, String> error = new HashMap<>();
-            error.put("error", "Cet email est déjà utilisé");
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
-        }
-        
-        if (user.getRole() == null || user.getRole().isEmpty()) {
-            user.setRole("USER");
+    public ResponseEntity<?> registerUser(@RequestBody RegisterRequest request) {
+        if (userService.emailExists(request.getEmail())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("error", "Cet email est déjà utilisé"));
         }
 
-         // Enregistre avec mot de passe hashé
-        User savedUser = userService.registerUser(user);
+        if (userService.pseudoExists(request.getPseudo())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("error", "Ce pseudo est déjà utilisé"));
+        }
 
-        
-        String token = jwtUtil.generateToken(savedUser.getId(), savedUser.getEmail(), savedUser.getRole());
+        User savedUser = userService.registerUser(
+            request.getPseudo(),
+            request.getEmail(),
+            request.getPassword(),
+            "CONTRIBUTOR"   // rôle par défaut à l'inscription
+        );
 
-        // NE RENVOIE PAS le mot de passe hashé
-        savedUser.setPassword(null);
-        
+        String token = jwtUtil.generateToken(
+            savedUser.getId(),
+            savedUser.getEmail(),
+            savedUser.getRole().getName()
+        );
+
+        savedUser.setPasswordHash(null);
         return ResponseEntity.ok(new LoginResponse(token, savedUser));
     }
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest loginRequest) {
         Optional<User> userOpt = userService.authenticateUser(
-            loginRequest.getEmail(), 
+            loginRequest.getEmail(),
             loginRequest.getPassword()
         );
 
         if (userOpt.isEmpty()) {
-            Map<String, String> error = new HashMap<>();
-            error.put("error", "Email ou mot de passe incorrect");
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("error", "Email ou mot de passe incorrect"));
         }
 
         User user = userOpt.get();
 
-        String token = jwtUtil.generateToken(user.getId(), user.getEmail(), user.getRole());
-        
-        // NE RENVOIE PAS le mot de passe hashé
-        user.setPassword(null);
-        
+        String token = jwtUtil.generateToken(
+            user.getId(),
+            user.getEmail(),
+            user.getRole().getName()
+        );
+
+        user.setPasswordHash(null);
         return ResponseEntity.ok(new LoginResponse(token, user));
     }
 
+    // id est désormais un String (UUID)
     @PatchMapping("/update/{id}")
-    public ResponseEntity<?> updateUser(@PathVariable Long id, @RequestBody User updatedData, @RequestHeader(value = "Authorization", required = false) String authHeader) {
+    public ResponseEntity<?> updateUser(
+            @PathVariable String id,
+            @RequestBody Map<String, String> updatedData,
+            @RequestHeader(value = "Authorization", required = false) String authHeader) {
 
-        // Vérifie le token JWT
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(Map.of("error", "Token manquant"));
@@ -87,45 +97,42 @@ public class UserController {
                     .body(Map.of("error", "Token invalide ou expiré"));
         }
 
-        Long tokenUserId = jwtUtil.extractUserId(token);
-        String tokenRole = jwtUtil.extractRole(token);
+        String tokenUserId = jwtUtil.extractUserId(token);
+        String tokenRole   = jwtUtil.extractRole(token);
+
         if (!tokenUserId.equals(id) && !"ADMIN".equals(tokenRole)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN)
                     .body(Map.of("error", "Non autorisé"));
         }
 
         Optional<User> existingUserOpt = userService.findById(id);
-
         if (existingUserOpt.isEmpty()) {
-            Map<String, String> error = new HashMap<>();
-            error.put("error", "Utilisateur non trouvé");
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("error", "Utilisateur non trouvé"));
         }
 
         User user = existingUserOpt.get();
 
-        if ("ADMIN".equals(tokenRole) && updatedData.getRole() != null) {
-            user.setRole(updatedData.getRole());
+        // Seul un ADMIN peut changer le rôle
+        if ("ADMIN".equals(tokenRole) && updatedData.get("role") != null) {
+            userService.updateRole(user, updatedData.get("role"));
         }
 
-        // Si le mot de passe est fourni, le hasher
-        if (updatedData.getPassword() != null && !updatedData.getPassword().isEmpty()) {
-            userService.updatePassword(user, updatedData.getPassword());
+        // Mise à jour du mot de passe si fourni
+        if (updatedData.get("password") != null && !updatedData.get("password").isEmpty()) {
+            userService.updatePassword(user, updatedData.get("password"));
         } else {
             userService.save(user);
         }
 
-        // NE RENVOIE PAS le mot de passe hashé
-        user.setPassword(null);
-        
+        user.setPasswordHash(null);
         return ResponseEntity.ok(user);
     }
 
-    /**
-     * VÉRIFIER le token (pour le guard Angular)
-     */
     @GetMapping("/verify-token")
-    public ResponseEntity<?> verifyToken(@RequestHeader("Authorization") String authHeader) {
+    public ResponseEntity<?> verifyToken(
+            @RequestHeader("Authorization") String authHeader) {
+
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(Map.of("valid", false));
@@ -135,15 +142,15 @@ public class UserController {
         boolean isValid = jwtUtil.isTokenValid(token);
 
         if (isValid) {
-            Long userId = jwtUtil.extractUserId(token);
-            String email = jwtUtil.extractEmail(token);
-            String role = jwtUtil.extractRole(token);
-            
+            String userId = jwtUtil.extractUserId(token);
+            String email  = jwtUtil.extractEmail(token);
+            String role   = jwtUtil.extractRole(token);
+
             return ResponseEntity.ok(Map.of(
-                "valid", true,
+                "valid",  true,
                 "userId", userId,
-                "email", email,
-                "role", role
+                "email",  email,
+                "role",   role
             ));
         }
 
@@ -153,7 +160,6 @@ public class UserController {
 
     @GetMapping("/exists-email/{email}")
     public ResponseEntity<?> existsByEmail(@PathVariable String email) {
-        boolean exists = userService.emailExists(email);
-        return ResponseEntity.ok(exists);
+        return ResponseEntity.ok(userService.emailExists(email));
     }
 }

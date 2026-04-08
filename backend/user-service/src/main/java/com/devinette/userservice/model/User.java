@@ -1,29 +1,38 @@
 package com.devinette.userservice.model;
 
 import jakarta.persistence.*;
-import java.time.LocalDate;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.UuidGenerator;
+
+import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "users")
-@Getter
-@Setter
+@Table(name = "User")
+@Getter @Setter
 public class User {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @UuidGenerator                          // Génère un UUID v4 côté Java
+    @Column(name = "Id", columnDefinition = "CHAR(36)")
+    private String id;
 
-    @Column(nullable = false)
-    private String prenom;
+    @Column(name = "Pseudo", nullable = false, unique = true, length = 50)
+    private String pseudo;
 
-    @Column(nullable = false, unique = true)
+    @Column(name = "Email", nullable = false, unique = true, length = 255)
     private String email;
 
-    @Column(nullable = false)
-    private String password;
+    @Column(name = "PasswordHash", nullable = false, length = 255)
+    private String passwordHash;            // Renommé pour coller au schéma
 
-    @Column(nullable = false)
-    private String role = "USER";   
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "RoleId", nullable = false)
+    private Role role;
+
+    @Column(name = "IsDeleted", nullable = false)
+    private Boolean isDeleted = false;
+
+    @Column(name = "CreatedAt", nullable = false, updatable = false)
+    private LocalDateTime createdAt = LocalDateTime.now();
 }

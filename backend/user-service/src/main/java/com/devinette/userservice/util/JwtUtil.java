@@ -26,10 +26,8 @@ public class JwtUtil {
         return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
-    /**
-     * Génère un token JWT pour un utilisateur
-     */
-    public String generateToken(Long userId, String email, String role) {
+    // userId est désormais un String (UUID)
+    public String generateToken(String userId, String email, String role) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("userId", userId);
         claims.put("email", email);
@@ -44,30 +42,21 @@ public class JwtUtil {
                 .compact();
     }
 
-    /**
-     * Extrait l'email du token
-     */
     public String extractEmail(String token) {
         return extractAllClaims(token).getSubject();
     }
 
-    /**
-     * Extrait l'userId du token
-     */
-    public Long extractUserId(String token) {
-        return extractAllClaims(token).get("userId", Long.class);
+    // Retourne String et non plus Long
+    public String extractUserId(String token) {
+        return extractAllClaims(token).get("userId", String.class);
     }
 
     public String extractRole(String token) {
         return extractAllClaims(token).get("role", String.class);
     }
 
-    /**
-     * Vérifie si le token est valide
-     */
     public boolean isTokenValid(String token) {
         try {
-            extractAllClaims(token);
             return !isTokenExpired(token);
         } catch (Exception e) {
             return false;

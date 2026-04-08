@@ -5,24 +5,23 @@ spring:
   application:
     name: user-service
   datasource:
-    # URL JDBC standard pour Postgres
-    # Sur Cloud Run, on injectera l'URL complète via SPRING_DATASOURCE_URL
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/auth}
-    username: ${SPRING_DATASOURCE_USERNAME:postgres}
-    password: ${SPRING_DATASOURCE_PASSWORD:root}
-    driver-class-name: org.postgresql.Driver
+    # Cloud Run : connexion via Cloud SQL socket factory (IAM, pas de mot de passe réseau)
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/auth_db}
+    username: ${SPRING_DATASOURCE_USERNAME:auth_service}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
-      maximum-pool-size: 5        # Garder bas — Cloud SQL a max_connections=100
+      maximum-pool-size: 5
       connection-timeout: 30000
       idle-timeout: 600000
       max-lifetime: 1800000
   jpa:
-    show-sql: false # Mettre à false en prod pour les perfs
+    show-sql: false
     hibernate:
-      ddl-auto: update # Très important pour que tes tables s'adaptent automatiquement chez ton collègue
+      ddl-auto: validate   # IMPORTANT : "validate" et non "update" — le schéma existe déjà
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
+        dialect: org.hibernate.dialect.MySQL8Dialect
 
 jwt:
   secret: ${JWT_SECRET}
@@ -31,3 +30,6 @@ jwt:
 google:
   client:
     id: ${GOOGLE_CLIENT_ID}
+
+frontend:
+  url: ${FRONTEND_URL:http://localhost:5173}

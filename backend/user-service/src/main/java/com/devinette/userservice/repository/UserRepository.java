@@ -7,11 +7,11 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface UserRepository extends JpaRepository<User, Long> {
+public interface UserRepository extends JpaRepository<User, String> {   // String, plus Long
 
-    // Recherche un utilisateur par e-mail
     Optional<User> findByEmail(String email);
-
-    // Vérifie si un email existe déjà
     boolean existsByEmail(String email);
+
+    Optional<User> findByPseudo(String pseudo);
+    boolean existsByPseudo(String pseudo);
 }

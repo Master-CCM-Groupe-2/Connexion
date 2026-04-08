@@ -5,10 +5,9 @@ spring:
   application:
     name: user-service
   datasource:
-    # H2 en mémoire pour les tests
-    url: jdbc:h2:mem:testdb
+    url: jdbc:h2:mem:testdb;MODE=MySQL  # MODE=MySQL pour simuler MySQL
     username: sa
-    password: 
+    password:
     driver-class-name: org.h2.Driver
   jpa:
     show-sql: false
