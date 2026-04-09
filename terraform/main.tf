@@ -8,10 +8,10 @@ terraform {
   }
 
   # Ton state séparé — ne pas écraser celui du collègue
-  backend "gcs" {
-    bucket = "bucket-remote-projet-gcp"
-    prefix = "user-service/state"
-  }
+  # backend "gcs" {
+  #   bucket = "bucket-projet-gcp-ccm-2026"
+  #   prefix = "user-service/state"
+  # }
 }
 
 provider "google" {

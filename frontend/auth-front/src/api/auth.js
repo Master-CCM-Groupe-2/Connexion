@@ -24,10 +24,10 @@ export const authApi = {
       body: JSON.stringify({ email, password }),
     }),
 
-  register: (prenom, email, password) =>
+  register: (pseudo, email, password) =>
     request('/api/users/register', {
       method: 'POST',
-      body: JSON.stringify({ prenom, email, password }),
+      body: JSON.stringify({ pseudo, email, password }),
     }),
 
   googleLogin: (idToken) =>

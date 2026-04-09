@@ -23,21 +23,19 @@ public class GoogleAuthService {
     @Value("${google.client.id}")
     private String googleClientId;
 
-    private final GoogleIdTokenVerifier verifier;
-
-    public GoogleAuthService() {
-        this.verifier = new GoogleIdTokenVerifier.Builder(
+    // Ne plus construire le verifier dans le constructeur
+    private GoogleIdTokenVerifier buildVerifier() {
+        return new GoogleIdTokenVerifier.Builder(
             new NetHttpTransport(),
             GsonFactory.getDefaultInstance()
         )
-        // Pas besoin de setAudience ici, on le vérifie manuellement
+        .setAudience(Collections.singletonList(googleClientId))  // ← maintenant googleClientId est injecté
         .build();
     }
 
     public Map<String, Object> verifyGoogleToken(String idToken) {
         try {
-            // Vérifie le token avec la bibliothèque Google
-            GoogleIdToken token = verifier.verify(idToken);
+            GoogleIdToken token = buildVerifier().verify(idToken);
 
             if (token == null) {
                 logger.error("Invalid Google ID token");
@@ -46,21 +44,14 @@ public class GoogleAuthService {
 
             Payload payload = token.getPayload();
 
-            // Vérifie que le token est pour notre application
-            if (!googleClientId.equals(payload.getAudience())) {
-                logger.error("Token not issued for this application");
-                return null;
-            }
-
-            // Vérifie que l'email est vérifié
+            // Plus besoin de vérifier l'audience manuellement, setAudience s'en charge
             if (!payload.getEmailVerified()) {
                 logger.error("Email not verified by Google");
                 return null;
             }
 
-            // Retourne les infos utilisateur
             Map<String, Object> userInfo = new HashMap<>();
-            userInfo.put("sub", payload.getSubject()); // Google ID
+            userInfo.put("sub", payload.getSubject());
             userInfo.put("email", payload.getEmail());
             userInfo.put("email_verified", payload.getEmailVerified().toString());
             userInfo.put("name", (String) payload.get("name"));
@@ -68,7 +59,7 @@ public class GoogleAuthService {
             userInfo.put("family_name", (String) payload.get("family_name"));
             userInfo.put("picture", (String) payload.get("picture"));
 
-            logger.info("✅ Google token verified successfully for: {}", payload.getEmail());
+            logger.info("✅ Google token verified for: {}", payload.getEmail());
             return userInfo;
 
         } catch (Exception e) {

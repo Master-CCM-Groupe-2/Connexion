@@ -10,12 +10,12 @@ const emit = defineEmits(['logout'])
 const showInfo = ref(false)
 
 const initials = computed(() => {
-  const name = props.user?.prenom || props.user?.email || '?'
+  const name = props.user?.pseudo || props.user?.email || '?'
   return name.charAt(0).toUpperCase()
 })
 
 const roleLabel = computed(() => {
-  return props.user?.role === 'ADMIN' ? 'Administrateur' : 'Utilisateur'
+  return props.user?.role?.name === 'ADMIN' ? 'Administrateur' : 'Contributeur'
 })
 
 const logout = () => {
@@ -32,7 +32,7 @@ const logout = () => {
     <div class="flex items-center justify-between mb-10">
       <div>
         <h1 class="text-[28px] font-bold text-txt-main leading-tight">
-          Bonjour, {{ user.prenom || 'Utilisateur' }} 👋
+          Bonjour, {{ user.pseudo || 'Utilisateur' }} 👋
         </h1>
         <p class="text-[13px] text-txt-sec mt-1">Bienvenue sur ton espace personnel.</p>
       </div>
@@ -60,11 +60,11 @@ const logout = () => {
           {{ initials }}
         </div>
         <div class="text-center">
-          <p class="text-[15px] font-bold text-txt-main">{{ user.prenom }}</p>
+          <p class="text-[15px] font-bold text-txt-main">{{ user.pseudo }}</p>
           <p class="text-[12px] text-txt-sec truncate max-w-[160px]">{{ user.email }}</p>
         </div>
         <span class="px-3 py-1 rounded-full text-[11px] font-semibold"
-              :class="user.role === 'ADMIN'
+              :class="user.role?.name === 'ADMIN'
                 ? 'bg-purple-100 text-purple-600'
                 : 'bg-blue-100 text-blue-600'">
           {{ roleLabel }}
@@ -92,7 +92,7 @@ const logout = () => {
           </div>
           <div class="flex items-center justify-between">
             <span class="text-[12px] text-txt-sec">Rôle</span>
-            <span class="text-[12px] font-semibold text-txt-main">{{ user.role }}</span>
+            <span class="text-[12px] font-semibold text-txt-main">{{ user.role?.name }}</span>
           </div>
         </div>
 

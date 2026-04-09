@@ -8,7 +8,7 @@ const isSignUpMode = ref(false)
 const isMoving = ref(false)
 
 const loginData = ref({ email: '', password: '' })
-const registerData = ref({ prenom: '', email: '', password: '' })
+const registerData = ref({ pseudo: '', email: '', password: '' })
 
 const loginError = ref('')
 const registerError = ref('')
@@ -45,7 +45,7 @@ const handleRegister = async () => {
   loading.value = true
   try {
     const data = await authApi.register(
-      registerData.value.prenom,
+      registerData.value.pseudo,
       registerData.value.email,
       registerData.value.password
     )
@@ -106,7 +106,7 @@ onMounted(() => {
         <input
           class="w-[350px] h-[40px] my-1 pl-[25px] text-[13px] border-none outline-none bg-neu-base rounded-lg
                  shadow-neu-in focus:shadow-neu-in-focus transition-all duration-250 placeholder-gray-400"
-          type="text" placeholder="Prénom" v-model="registerData.prenom" required
+          type="text" placeholder="Pseudo" v-model="registerData.pseudo" required
         />
         <input
           class="w-[350px] h-[40px] my-1 pl-[25px] text-[13px] border-none outline-none bg-neu-base rounded-lg
