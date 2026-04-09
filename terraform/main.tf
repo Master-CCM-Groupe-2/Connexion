@@ -6,16 +6,15 @@ terraform {
       version = "~> 5.0"
     }
   }
-  # Recommandé en équipe — décommenter après avoir créé le bucket manuellement :
-  # backend "gcs" {
-  #   bucket = "userservice-489114-tfstate"
-  #   prefix = "terraform/state"
-  # }
+
+  # Ton state séparé — ne pas écraser celui du collègue
+  backend "gcs" {
+    bucket = "bucket-remote-projet-gcp"
+    prefix = "user-service/state"
+  }
 }
 
 provider "google" {
   project = var.project_id
   region  = var.region
 }
-
-data "google_project" "project" {}
