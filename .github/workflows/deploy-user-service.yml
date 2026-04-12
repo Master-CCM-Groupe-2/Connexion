@@ -199,6 +199,8 @@ jobs:
 
               sudo rm -rf /var/www/auth-front
               sudo mkdir -p /var/www/auth-front
+              # scp --recurse crée /tmp/auth-front-dist/dist/ — on cible le bon niveau
+              sudo mv /tmp/auth-front-dist/dist/* /var/www/auth-front/ 2>/dev/null || \
               sudo mv /tmp/auth-front-dist/* /var/www/auth-front/
               sudo chown -R www-data:www-data /var/www/auth-front
 
