@@ -97,15 +97,23 @@ jobs:
             --zone=${{ env.ZONE }} \
             --tunnel-through-iap \
             --command="
+
+              if ! command -v docker &> /dev/null; then
+                curl -fsSL https://get.docker.com | sudo sh
+                sudo usermod -aG docker \$USER
+                sudo systemctl enable docker
+                sudo systemctl start docker
+              fi
+
               # Authentification pour puller depuis Artifact Registry
               gcloud auth configure-docker ${{ env.REGION }}-docker.pkg.dev --quiet
 
               # Arrêt du conteneur existant
-              docker stop user-service 2>/dev/null || true
-              docker rm   user-service 2>/dev/null || true
+              sudo docker stop user-service 2>/dev/null || true
+              sudo docker rm   user-service 2>/dev/null || true
 
               # Pull de la nouvelle image
-              docker pull ${{ env.IMAGE }}:${{ github.sha }}
+              sudo docker pull ${{ env.IMAGE }}:${{ github.sha }}
 
               # Récupération des secrets depuis Secret Manager
               DB_PASSWORD=\$(gcloud secrets versions access latest --secret=db-auth-password)
@@ -113,7 +121,7 @@ jobs:
               GOOGLE_CLIENT_ID=\$(gcloud secrets versions access latest --secret=google-client-id)
 
               # Lancement du conteneur
-              docker run -d \
+              sudo docker run -d \
                 --name user-service \
                 --restart unless-stopped \
                 -p 8080:8081 \

@@ -24,6 +24,18 @@ resource "google_project_iam_member" "github_oslogin" {
   member  = "serviceAccount:${google_service_account.github_actions_sa.email}"
 }
 
+resource "google_project_iam_member" "github_compute_admin" {
+  project = var.project_id
+  role    = "roles/compute.instanceAdmin.v1"
+  member  = "serviceAccount:${google_service_account.github_actions_sa.email}"
+}
+
+resource "google_service_account_iam_member" "github_actAs_compute_sa" {
+  service_account_id = "projects/praxis-water-483814-e1/serviceAccounts/microservice-service-account@praxis-water-483814-e1.iam.gserviceaccount.com"
+  role               = "roles/iam.serviceAccountUser"
+  member             = "serviceAccount:${google_service_account.github_actions_sa.email}"
+}
+
 # Workload Identity Federation
 resource "google_iam_workload_identity_pool" "github_pool" {
   workload_identity_pool_id = "github-user-svc-pool"
