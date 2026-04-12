@@ -169,15 +169,20 @@ jobs:
           npm ci
           npm run build
 
-      - name: Upload build to frontend VM via IAP SCP
+      - name: Upload build and config to frontend VM
         run: |
-          # Copier le build vers la VM frontend
           gcloud compute scp \
             --recurse \
             --zone=${{ env.ZONE }} \
             --tunnel-through-iap \
             ./frontend/auth-front/dist \
             frontend:/tmp/auth-front-dist
+
+          gcloud compute scp \
+            --zone=${{ env.ZONE }} \
+            --tunnel-through-iap \
+            ./frontend/nginx/auth-front.conf \
+            frontend:/tmp/auth-front.conf
 
       - name: Swap build on frontend VM
         run: |
@@ -197,27 +202,9 @@ jobs:
               sudo mv /tmp/auth-front-dist/* /var/www/auth-front/
               sudo chown -R www-data:www-data /var/www/auth-front
 
-              sudo bash -c 'cat > /etc/nginx/sites-available/auth-front << NGINXEOF
-              server {
-                  listen 80;
-                  server_name _;
-                  root /var/www/auth-front;
-                  index index.html;
-                  location / {
-                      try_files \$uri \$uri/ /index.html;
-                  }
-                  location /api/ {
-                      proxy_pass http://10.0.1.2:8080;
-                      proxy_set_header Host \$host;
-                      proxy_set_header X-Real-IP \$remote_addr;
-                      proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
-                      proxy_connect_timeout 30s;
-                      proxy_read_timeout 30s;
-                  }
-              }
-              NGINXEOF'
-
+              sudo mv /tmp/auth-front.conf /etc/nginx/sites-available/auth-front
               sudo ln -sf /etc/nginx/sites-available/auth-front /etc/nginx/sites-enabled/auth-front
               sudo rm -f /etc/nginx/sites-enabled/default
+
               sudo nginx -t && sudo systemctl reload nginx
             "
