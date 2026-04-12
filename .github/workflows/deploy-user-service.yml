@@ -163,7 +163,7 @@ jobs:
       - name: Build Vue.js
         working-directory: ./frontend/auth-front
         env:
-          VITE_API_URL: http://10.0.1.3   # Le frontend appelle son propre nginx qui proxyfie vers le backend
+          VITE_API_URL: ""   # Le frontend appelle son propre nginx qui proxyfie vers le backend
           VITE_GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
         run: |
           npm ci
