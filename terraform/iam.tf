@@ -30,6 +30,13 @@ resource "google_project_iam_member" "github_compute_admin" {
   member  = "serviceAccount:${google_service_account.github_actions_sa.email}"
 }
 
+# Permet à la VM backend de lire les images depuis Artifact Registry
+resource "google_project_iam_member" "microservice_ar_reader" {
+  project = var.project_id
+  role    = "roles/artifactregistry.reader"
+  member  = "serviceAccount:microservice-service-account@praxis-water-483814-e1.iam.gserviceaccount.com"
+}
+
 resource "google_service_account_iam_member" "github_actAs_compute_sa" {
   service_account_id = "projects/praxis-water-483814-e1/serviceAccounts/microservice-service-account@praxis-water-483814-e1.iam.gserviceaccount.com"
   role               = "roles/iam.serviceAccountUser"
