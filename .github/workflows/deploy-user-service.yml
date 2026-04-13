@@ -133,6 +133,8 @@ jobs:
                 -e JWT_SECRET=\$JWT_SECRET \
                 -e JWT_EXPIRATION=86400000 \
                 -e GOOGLE_CLIENT_ID=\$GOOGLE_CLIENT_ID \
+                -e SMTP_HOST=10.0.1.4 \
+                -e MAIL_FROM=noreply@quoitidien.cloud \
                 -e FRONTEND_URL=http://10.0.1.3 \
                 ${{ env.IMAGE }}:${{ github.sha }}
             "

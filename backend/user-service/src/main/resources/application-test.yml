@@ -19,6 +19,10 @@ spring:
   h2:
     console:
       enabled: false
+  mail:
+    host: localhost
+    port: 3025
+    test-connection: false
 
 jwt:
   secret: test-secret-key-minimum-256-bits-for-security-this-is-just-for-testing-purposes-do-not-use-in-production

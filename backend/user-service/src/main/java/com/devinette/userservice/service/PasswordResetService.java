@@ -16,6 +16,9 @@ import java.time.LocalDateTime;
 import java.util.Base64;
 import java.util.Optional;
 
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
+
 @Service
 public class PasswordResetService {
 
@@ -32,13 +35,43 @@ public class PasswordResetService {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private JavaMailSender mailSender;
+
+
     @Value("${frontend.url:http://localhost:5173}")
     private String frontendUrl;
+
+    @Value("${mail.from:noreply@quoitidien.cloud}")
+    private String mailFrom;
 
     private String generateSecureToken() {
         byte[] bytes = new byte[TOKEN_LENGTH];
         new SecureRandom().nextBytes(bytes);
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+    }
+
+    private void sendPasswordResetEmail(String toEmail, String token) {
+        try {
+            SimpleMailMessage message = new SimpleMailMessage();
+            message.setFrom(mailFrom);
+            message.setTo(toEmail);
+            message.setSubject("Réinitialisation de votre mot de passe");
+            message.setText(
+                "Bonjour,\n\n" +
+                "Vous avez demandé une réinitialisation de mot de passe.\n\n" +
+                "Cliquez sur le lien suivant pour réinitialiser votre mot de passe :\n" +
+                frontendUrl + "?token=" + token + "\n\n" +
+                "Ce lien est valable 1 heure.\n\n" +
+                "Si vous n'avez pas fait cette demande, ignorez cet email.\n\n" +
+                "L'équipe CCM"
+            );
+            mailSender.send(message);
+            logger.info("Password reset email sent to: {}", toEmail);
+        } catch (Exception e) {
+            logger.error("Failed to send password reset email to {}: {}", toEmail, e.getMessage());
+            // On ne propage pas l'erreur — le token est déjà créé
+        }
     }
 
     @Transactional
@@ -64,7 +97,7 @@ public class PasswordResetService {
 
         tokenRepository.save(resetToken);
 
-        // emailServiceClient.sendPasswordReset(email, resetToken.getToken(), frontendUrl);
+        sendPasswordResetEmail(email, resetToken.getToken());
 
         logger.info("Password reset token created for user: {}", email);
         return true;

@@ -24,6 +24,17 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQL8Dialect
+  mail:
+    host: ${SMTP_HOST:10.0.1.4}   # IP interne du smtp-server
+    port: 25
+    from: ${MAIL_FROM:noreply@quoitidien.cloud}
+    properties:
+      mail:
+        smtp:
+          auth: false              # Pas d'auth — accès VPC uniquement
+          starttls:
+            enable: false          # Pas de TLS sur le réseau interne
+    test-connection: false
 
 jwt:
   secret: ${JWT_SECRET}
