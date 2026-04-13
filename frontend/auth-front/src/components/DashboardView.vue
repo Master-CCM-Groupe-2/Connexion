@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 
 const props = defineProps({
   user: { type: Object, required: true },
@@ -16,10 +16,19 @@ const roleLabel = computed(() => {
   return props.user?.role?.name === 'ADMIN' ? 'Administrateur' : 'Contributeur'
 })
 
+const userWebhook = ref('')
+
 const logout = () => {
   localStorage.removeItem('token')
   localStorage.removeItem('user')
   emit('logout')
+}
+
+const saveWebhook = () => {
+  if (!userWebhook.value) return;
+  console.log('Webhook à envoyer au backend :', userWebhook.value)
+  // TODO : Ton collègue devra appeler l'API ici (ex: axios.post('/api/webhook', { url: userWebhook.value }))
+  alert('Webhook sauvegardé (Simulation) : ' + userWebhook.value)
 }
 </script>
 
@@ -94,7 +103,7 @@ const logout = () => {
     </div>
 
     <!-- ── Actions rapides ──────────────────────────────── -->
-    <div class="bg-neu-base rounded-xl shadow-neu-in p-6">
+    <div class="bg-neu-base rounded-xl shadow-neu-in p-6 mb-8">
       <h3 class="text-[14px] font-bold text-txt-main mb-4">Actions rapides</h3>
       <div class="grid grid-cols-2 gap-4">
 
@@ -114,6 +123,36 @@ const logout = () => {
           <span class="text-[12px] text-txt-sec font-medium">Changer MDP</span>
         </button>
 
+      </div>
+    </div>
+
+    <div class="bg-neu-base rounded-xl shadow-neu-in p-6">
+      <h3 class="text-[14px] font-bold text-txt-main mb-4 flex items-center gap-2">
+        <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+        </svg>
+        Configuration Webhook
+      </h3>
+
+      <div class="flex flex-col gap-4">
+        <p class="text-[12px] text-txt-sec">Renseigne l'URL de ton webhook pour recevoir les notifications en temps réel.</p>
+
+        <div class="flex gap-3">
+          <input
+            v-model="userWebhook"
+            type="url"
+            placeholder="https://discord.com/api/webhooks/..."
+            class="flex-1 bg-neu-base rounded-[12px] shadow-neu-in-focus px-4 py-3 text-[13px]
+                   text-txt-main placeholder-txt-sec/50 outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+          />
+          <button
+            @click="saveWebhook"
+            class="px-5 py-3 rounded-[12px] text-[13px] font-semibold text-white bg-primary
+                   shadow-neu-btn hover:shadow-neu-btn-hover hover:scale-[0.985] active:scale-95 transition-all"
+          >
+            Sauvegarder
+          </button>
+        </div>
       </div>
     </div>
 
