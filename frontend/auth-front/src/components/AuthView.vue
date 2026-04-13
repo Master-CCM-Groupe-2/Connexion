@@ -209,24 +209,6 @@ onMounted(() => {
       >
         <h2 class="text-[34px] font-bold leading-[3] text-txt-main">Bon retour !</h2>
         <p class="text-[14px] tracking-wider text-center leading-[1.6]">
-          Pas encore de compte ? Rejoins-nous en quelques secondes.
-        </p>
-        <button
-          @click="toggleMode"
-          class="w-[180px] h-[50px] rounded-[25px] mt-[50px] font-bold text-[14px] tracking-[1.15px]
-                 bg-primary text-neu-light shadow-neu-btn hover:shadow-neu-btn-hover hover:scale-[0.985]
-                 active:scale-95 transition-all duration-250"
-        >
-          S'INSCRIRE
-        </button>
-      </div>
-
-      <div
-        class="absolute left-0 top-0 h-full w-[400px] p-[50px] flex flex-col justify-center items-center transition-all duration-[1250ms]"
-        :class="!isSignUpMode ? 'invisible opacity-0' : 'visible opacity-100'"
-      >
-        <h2 class="text-[34px] font-bold leading-[3] text-txt-main">Bonjour !</h2>
-        <p class="text-[14px] tracking-wider text-center leading-[1.6]">
           Tu as déjà un compte ? Connecte-toi pour continuer.
         </p>
         <button
@@ -236,6 +218,24 @@ onMounted(() => {
                  active:scale-95 transition-all duration-250"
         >
           SE CONNECTER
+        </button>
+      </div>
+
+      <div
+        class="absolute left-0 top-0 h-full w-[400px] p-[50px] flex flex-col justify-center items-center transition-all duration-[1250ms]"
+        :class="!isSignUpMode ? 'invisible opacity-0' : 'visible opacity-100'"
+      >
+        <h2 class="text-[34px] font-bold leading-[3] text-txt-main">Bonjour !</h2>
+        <p class="text-[14px] tracking-wider text-center leading-[1.6]">
+          Pas encore de compte ? Rejoins-nous en quelques secondes.
+        </p>
+        <button
+          @click="toggleMode"
+          class="w-[180px] h-[50px] rounded-[25px] mt-[50px] font-bold text-[14px] tracking-[1.15px]
+                 bg-primary text-neu-light shadow-neu-btn hover:shadow-neu-btn-hover hover:scale-[0.985]
+                 active:scale-95 transition-all duration-250"
+        >
+          S'INSCRIRE
         </button>
       </div>
     </div>
