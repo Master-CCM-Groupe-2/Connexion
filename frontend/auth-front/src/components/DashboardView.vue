@@ -24,7 +24,7 @@ const logout = () => {
 </script>
 
 <template>
-  <div class="w-[780px] bg-neu-base rounded-xl shadow-neu-out p-[40px]">
+  <div class="w-[600px] bg-neu-base rounded-xl shadow-neu-out p-[40px]">
 
     <!-- ── Header ───────────────────────────────────────── -->
     <div class="flex items-center justify-between mb-10">
@@ -96,7 +96,7 @@ const logout = () => {
     <!-- ── Actions rapides ──────────────────────────────── -->
     <div class="bg-neu-base rounded-xl shadow-neu-in p-6">
       <h3 class="text-[14px] font-bold text-txt-main mb-4">Actions rapides</h3>
-      <div class="grid grid-cols-3 gap-4">
+      <div class="grid grid-cols-2 gap-4">
 
         <button class="flex flex-col items-center gap-2 p-4 rounded-xl bg-neu-base shadow-neu-btn
                        hover:shadow-neu-btn-hover hover:scale-[0.98] active:scale-95 transition-all duration-250">
