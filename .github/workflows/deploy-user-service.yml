@@ -137,6 +137,8 @@ jobs:
                 -e MAIL_FROM=noreply@quoitidien.cloud \
                 -e FRONTEND_URL=https://quoitidien.cloud \
                 ${{ env.IMAGE }}:${{ github.sha }}
+
+              sudo docker image prune -a -f  
             "
 
   # ── 4. Build + Deploy frontend sur la VM ──────────────────────
