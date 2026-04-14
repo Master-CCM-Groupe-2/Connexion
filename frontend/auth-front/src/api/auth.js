@@ -52,4 +52,10 @@ export const authApi = {
       method: 'POST',
       body: JSON.stringify({ token, newPassword }),
     }),
+
+  webhook: (url) =>
+    request('/api/webhook', {
+      method: 'POST',
+      body: JSON.stringify({ url }),
+    }),
 }

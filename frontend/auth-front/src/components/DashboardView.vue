@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue'
+import { authApi } from '../api/auth.js'
 
 const props = defineProps({
   user: { type: Object, required: true },
@@ -24,10 +25,10 @@ const logout = () => {
   emit('logout')
 }
 
-const saveWebhook = () => {
+const saveWebhook = async () => {
   if (!userWebhook.value) return;
   console.log('Webhook à envoyer au backend :', userWebhook.value)
-  // TODO : Ton collègue devra appeler l'API ici (ex: axios.post('/api/webhook', { url: userWebhook.value }))
+  await authApi.webhook(userWebhook.value);
   alert('Webhook sauvegardé (Simulation) : ' + userWebhook.value)
 }
 </script>
