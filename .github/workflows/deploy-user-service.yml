@@ -118,9 +118,9 @@ jobs:
 
               sudo docker pull ${{ env.IMAGE }}:${{ github.sha }}
 
-              DB_PASSWORD=\$(gcloud secrets versions access latest --secret=db-auth-password)
-              JWT_SECRET=\$(gcloud secrets versions access latest --secret=jwt-secret)
-              GOOGLE_CLIENT_ID=\$(gcloud secrets versions access latest --secret=google-client-id)
+              DB_PASSWORD=\$(gcloud secrets versions access latest --secret=db-auth-password --project=${{ env.PROJECT_ID }})
+              JWT_SECRET=\$(gcloud secrets versions access latest --secret=jwt-secret --project=${{ env.PROJECT_ID }})
+              GOOGLE_CLIENT_ID=\$(gcloud secrets versions access latest --secret=google-client-id --project=${{ env.PROJECT_ID }})
 
               sudo docker run -d \
                 --name user-service \
